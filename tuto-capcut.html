@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuto CapCut – Monter la vidéo de ta boisson</title>
+<meta name="claude:search" content="Tutoriel pas à pas pour monter une vidéo verticale avec CapCut sur téléphone, destiné à des élèves de CAP qui présentent une boisson inventée. Une étape par écran, avec cases à cocher, repères « Tu dois voir », checklist finale et aide en cas de problème. Fiche guidée, mode d'emploi illustré, tuto montage vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, direct, comme une canette qu'on ouvre ; phrases courtes pour des CAP
+   IDEA: la fiche se comporte comme l'écran de montage : une étape = un écran, une timeline de progression
+   PICTURE: un téléphone avec vidéo 9:16, timeline et ligne blanche nommées
+   COLOUR and TYPE: orange soda dominant, aqua en soutien, citron vert en accent ; Comic Sans partout (demande de l'enseignante)
+   LAYOUT: bandeau orange plein écran, puces d'étapes en ligne, une colonne de lecture */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1d1a2e,#f3f0fa);--soft:light-dark(#5b5670,#b7b1c9);--or:#ff5f2e;--orbg:light-dark(#ff6a2e,#c2410c);--aq:light-dark(#e3f7f4,#12332f);--card:light-dark(#f6f4fb,#221e2e);--line:light-dark(#e4e0ee,#353048)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Comic Sans MS','Comic Neue',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Comic Sans MS','Comic Neue',sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+b{font-weight:700}a{color:inherit}
+:focus-visible{outline:3px solid #c6f432;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--orbg);color:#fff;padding:14px max(4vw,14px) 0;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bar strong{font-family:'Comic Sans MS','Comic Neue',sans-serif;font-size:20px;font-weight:600}
+.prog{flex:1;max-width:260px;height:12px;background:rgba(0,0,0,.2);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#c6f432;transition:width .4s}
+.cnt{font-weight:700;font-size:14px;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips a{flex:none;min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.18);text-decoration:none;font-weight:700;font-size:15px}
+.chips a.on{background:#fff;color:#1d1a2e}.chips a.ok{background:#c6f432;color:#1d1a2e}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 60px}
+</style>
+<div class="top"><div class="bar"><strong>Tuto CapCut</strong><div class="prog" aria-hidden="true"><i id="pb"></i></div><span class="cnt" id="pc">0 / 9 étapes</span></div>
+<nav class="chips" id="chips" aria-label="Étapes"><a href="#accueil" data-v="accueil">Départ</a><a href="#avant" data-v="avant">Avant</a><a href="#source" data-v="source">Vidéos</a><a href="#e1" data-v="e1">1</a><a href="#e2" data-v="e2">2</a><a href="#e3" data-v="e3">3</a><a href="#e4" data-v="e4">4</a><a href="#e5" data-v="e5">5</a><a href="#e6" data-v="e6">6</a><a href="#e7" data-v="e7">7</a><a href="#e8" data-v="e8">8</a><a href="#e9" data-v="e9">9</a><a href="#check" data-v="check">Checklist</a><a href="#aide" data-v="aide">Aide</a></nav></div>
+<main>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,50px);color:var(--or)}.hero .sub{font-family:'Comic Sans MS','Comic Neue',sans-serif;font-size:22px;margin:6px 0 16px}
+.hero svg{width:100%;max-height:400px;color:var(--soft)}
+.how{counter-reset:h;list-style:none;padding:0;margin:20px 0}.how li{counter-increment:h;display:flex;gap:12px;margin:10px 0}.how li::before{content:counter(h);flex:none;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:700}
+.lex{display:grid;gap:8px;margin:12px 0 24px}.lex div{background:var(--card);border-radius:12px;padding:10px 14px}.lex dt{font-weight:700;color:var(--or)}.lex dd{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:26px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;font-size:17px}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-height:300px}}
+</style>
+<section class="view" id="accueil" hidden>
+<div class="hero"><div><h1>Tuto CapCut</h1><p class="sub">Monter la vidéo de ta boisson</p><p>Ta mission : faire <b>une vidéo verticale de 45 secondes à 1 min 30</b> pour présenter ta boisson, comme un créateur de contenu. Tu utilises <b>CapCut</b> : sur ton <b>téléphone</b> si tu as filmé avec le téléphone, ou sur l'<b>ordinateur</b> si tu as filmé avec un <b>appareil photo</b>.</p></div><svg viewBox="0 0 345 400" role="img" aria-label="Téléphone avec une vidéo verticale et la timeline de montage">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5f2e"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0e8"/><stop offset="1" stop-color="#3cc3b0"/></linearGradient></defs>
+<ellipse cx="160" cy="388" rx="120" ry="9" fill="#000" opacity=".15"/>
+<rect x="70" y="10" width="180" height="370" rx="26" fill="#1d1a2e"/><rect x="80" y="22" width="160" height="346" rx="18" fill="#2b2740"/>
+<rect x="104" y="34" width="112" height="196" rx="8" fill="url(#g1)"/>
+<g transform="translate(160 132)"><rect x="-17" y="-48" width="34" height="96" rx="12" fill="#fff" opacity=".95"/><rect x="-9" y="-62" width="18" height="16" rx="4" fill="#fff"/><rect x="-17" y="-14" width="34" height="30" fill="#3cc3b0"/><circle cx="-6" cy="-30" r="3" fill="#ff5f2e" opacity=".5"/><circle cx="5" cy="-22" r="2" fill="#ff5f2e" opacity=".5"/></g>
+<rect x="116" y="196" width="88" height="14" rx="4" fill="#1d1a2e" opacity=".75"/><rect x="124" y="201" width="72" height="4" rx="2" fill="#fff"/>
+<g transform="translate(88 254)"><rect width="144" height="30" rx="5" fill="#1d1a2e"/>
+<rect x="4" y="5" width="40" height="20" rx="3" fill="url(#g1)"/><rect x="47" y="5" width="30" height="20" rx="3" fill="url(#g2)"/><rect x="80" y="5" width="44" height="20" rx="3" fill="url(#g1)" opacity=".8"/><rect x="127" y="5" width="13" height="20" rx="3" fill="url(#g2)"/>
+<rect x="60" y="-6" width="3" height="42" rx="1.5" fill="#fff"/></g>
+<g transform="translate(88 292)"><rect width="100" height="8" rx="3" fill="#c6f432" opacity=".85"/><rect y="12" width="144" height="8" rx="3" fill="#8f86ff" opacity=".8"/></g>
+<g fill="#cfcbe0" font-family="'Comic Sans MS','Comic Neue',sans-serif" font-size="9" text-anchor="middle"><text x="104" y="342">Texte</text><text x="144" y="342">Audio</text><text x="184" y="342">Format</text><text x="222" y="342">Export</text></g>
+<g font-family="'Comic Sans MS','Comic Neue',sans-serif" font-size="11" font-weight="700" fill="currentColor"><text x="256" y="273">timeline</text><text x="256" y="236">ligne blanche</text></g>
+<path d="M252 269 H236" stroke="currentColor" stroke-width="1.5"/><path d="M252 232 L152 250" stroke="currentColor" stroke-width="1.5" fill="none"/>
+</svg></div>
+<h2 style="margin-top:28px;font-size:26px">Comment utiliser ce tuto</h2>
+<ol class="how"><li><span>Lis <b>une ligne</b>, fais <b>une action</b>, puis passe à la ligne suivante.</span></li><li><span>Après chaque étape, regarde le cadre <b>« Tu dois voir »</b>. Si c'est pareil sur ton écran, coche <b>« Étape finie »</b>.</span></li><li><span>Si ce n'est pas pareil : relis l'étape. Toujours bloqué ? Demande à un autre binôme, puis au professeur.</span></li></ol>
+<h2 style="font-size:26px">Les mots à connaître</h2>
+<dl class="lex"><div><dt>Rush</dt><dd>Une vidéo que tu as filmée, pas encore montée.</dd></div><div><dt>Clip</dt><dd>Un morceau de vidéo dans CapCut.</dd></div><div><dt>Timeline</dt><dd>La bande en bas de l'écran où sont rangés tes clips, de gauche à droite.</dd></div><div><dt>Ligne blanche</dt><dd>Le trait vertical au milieu de la timeline. Il montre l'endroit où tu es dans la vidéo.</dd></div><div><dt>Exporter</dt><dd>Enregistrer la vidéo finie dans la galerie du téléphone.</dd></div></dl>
+<a class="btn" href="#avant">C'est parti →</a>
+</section>
+<style>
+.sh{margin-bottom:18px}.num{display:inline-block;background:var(--aq);color:var(--ink);font-weight:700;font-size:14px;padding:4px 12px;border-radius:14px;margin-bottom:8px}
+.sh h2{font-size:clamp(30px,5vw,42px)}.time{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+h3{font-size:21px;color:var(--or);margin:22px 0 4px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--or);color:var(--or);display:grid;place-items:center;font-weight:700}
+.steps li.ok::before{content:"✓";background:var(--or);color:#fff}.steps li.ok span{opacity:.55}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0}.box p{margin:0}.lab{display:block;font-weight:700;font-size:14px;margin-bottom:2px}
+.see{background:light-dark(#e3f6ea,#14321f)}.see .lab{color:light-dark(#1d7a44,#7fe0a6)}
+.tip{background:light-dark(#fff4d4,#3a3012)}.tip .lab{color:light-dark(#8a6400,#f5cf5c)}
+.warn{background:light-dark(#fde6e2,#3d1915)}.warn .lab{color:light-dark(#b42318,#ff9b8f)}
+.pc{background:light-dark(#e6f0fa,#132638)}.pc .lab{color:light-dark(#1f5c9e,#8cc2ff)}
+h3.path{font-size:23px;color:var(--ink);background:var(--card);border-left:6px solid var(--or);padding:12px 14px;border-radius:10px;margin-top:28px}h3.path span{display:block;font-size:14px;color:var(--or);font-family:'Comic Sans MS','Comic Neue',sans-serif;font-weight:700}
+.swap{background:light-dark(#ece8ff,#272045)}.swap .lab{color:light-dark(#5534c9,#b6a6ff)}
+.checks{list-style:none;padding:0;margin:10px 0}.checks li{margin:4px 0}
+label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{flex:none;width:26px;height:26px;accent-color:var(--or)}
+.done{margin:26px 0 8px;padding:12px 16px;border:3px dashed var(--or);border-radius:16px;font-weight:700;font-size:19px}
+.done:has(input:checked){border-style:solid;background:light-dark(#f2ffd0,#2a3510)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin:10px 0}th{background:var(--ink);color:var(--bg);text-align:left;padding:10px}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700;width:40%}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}}
+</style>
+<section class="view" id="avant" hidden>
+<header class="sh"><h2>Avant de commencer</h2><span class="time">Temps conseillé : 5 min</span></header>
+<p>Coche chaque case quand c'est bon :</p>
+<ul class="checks"><li><label><input type="checkbox" data-k="c0"><span>Je sais avec quoi on a filmé : <b>téléphone</b> ou <b>appareil photo</b> (voir page suivante).</span></label></li><li><label><input type="checkbox" data-k="c1"><span>J'ai mon <b>plan</b> : l'ordre des passages.</span></label></li><li><label><input type="checkbox" data-k="c2"><span>J'ai écrit le <b>nom</b>, le <b>slogan</b> et le <b>prix</b> de ma boisson.</span></label></li><li><label><input type="checkbox" data-k="c3"><span>J'ai des <b>écouteurs</b>.</span></label></li><li><label><input type="checkbox" data-k="c4"><span>Ma batterie (téléphone ou appareil photo) est à <b>plus de 30 %</b>.</span></label></li></ul>
+<div class="box warn"><span class="lab">Attention</span><p><b>Règles de sécurité.</b> Pas de nom ni de logo du lycée. Pas de nom de famille. On ne publie <b>pas</b> la vidéo sur les réseaux : on la rend seulement au professeur.</p></div>
+<p><b>Dans le binôme :</b> l'élève A tient le téléphone (ou la souris) et fait le montage. L'élève B lit le tuto à voix haute. <b>À l'étape 5, on échange.</b></p>
+
+<nav class="pn"><a class="btn ghost" href="#accueil">← Retour</a><a class="btn" href="#source">Vidéos →</a></nav>
+</section>
+<section class="view" id="source" hidden>
+<header class="sh"><h2>Tu as filmé avec quoi ?</h2><span class="time">Temps conseillé : 5 à 10 min</span></header>
+<p>Choisis <b>ton chemin</b>. Il y a deux solutions.</p>
+<h3 class="path"><span>Solution A</span>J'ai filmé avec un <b>téléphone</b></h3>
+<ol class="steps"><li><span>Ouvre la <b>galerie</b> du téléphone.</span></li><li><span>Vérifie que <b>toutes tes vidéos</b> sont là.</span></li><li><span>Tu fais le montage <b>sur ce téléphone</b>, avec l'application <b>CapCut</b>.</span></li><li><span>Dans les étapes, suis les lignes numérotées. Tu peux <b>ignorer</b> les cadres « Sur ordinateur ».</span></li></ol>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Toutes tes vidéos sont dans la galerie. Tu peux passer à l'<b>étape 1</b>.</p></div>
+<h3 class="path"><span>Solution B</span>J'ai filmé avec un <b>appareil photo</b></h3>
+<p>Les vidéos sont sur la <b>carte mémoire</b> (carte SD). On les copie sur l'<b>ordinateur</b>.</p>
+<ol class="steps"><li><span><b>Éteins</b> l'appareil photo.</span></li><li><span>Ouvre la petite trappe et appuie sur la <b>carte SD</b> : elle sort. Retire-la.</span></li><li><span>Mets la carte dans le <b>lecteur de carte</b> de l'ordinateur (ou demande le lecteur au professeur).</span></li><li><span>Ouvre l'<b>Explorateur de fichiers</b> (l'icône jaune en forme de dossier).</span></li><li><span>Clique sur la carte (souvent nommée <b>SD</b>, <b>Disque amovible</b> ou <b>NO NAME</b>).</span></li><li><span>Ouvre le dossier <b>DCIM</b>, puis le dossier qui est dedans. Tes vidéos finissent par <b>.MP4</b> ou <b>.MOV</b>.</span></li><li><span>Sur le <b>Bureau</b>, crée un dossier avec le <b>nom de ta boisson</b> (clic droit → <b>Nouveau</b> → <b>Dossier</b>).</span></li><li><span>Sélectionne tes vidéos, fais <b>clic droit</b> → <b>Copier</b>, puis ouvre ton dossier et fais <b>clic droit</b> → <b>Coller</b>.</span></li><li><span>Attends la fin de la copie. Remets la carte dans l'appareil photo.</span></li><li><span>Ouvre <b>CapCut sur l'ordinateur</b> (ou CapCut dans le navigateur si le professeur l'a dit).</span></li></ol>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Toutes tes vidéos sont dans le dossier au nom de ta boisson, sur le Bureau. Tu peux passer à l'<b>étape 1</b> et suivre les cadres <b>« Sur ordinateur »</b>.</p></div>
+<div class="box warn"><span class="lab">Attention</span><p><b>Ne supprime jamais</b> les vidéos de la carte SD. On <b>copie</b>, on ne <b>déplace</b> pas.</p></div>
+
+<nav class="pn"><a class="btn ghost" href="#avant">← Retour</a><a class="btn" href="#e1">Étape 1 →</a></nav>
+</section>
+<section class="view" id="e1" hidden>
+<header class="sh"><span class="num">Étape 1 sur 9</span><h2>Créer le projet</h2><span class="time">Temps conseillé : 5 min</span></header>
+<ol class="steps"><li><span>Ouvre l'application <b>CapCut</b>.</span></li><li><span>Appuie sur <b>Nouveau projet</b> (le gros bouton avec un <b>+</b>).</span></li><li><span>Touche tes vidéos <b>dans l'ordre</b> de ton plan. Un numéro (1, 2, 3…) apparaît sur chacune.</span></li><li><span>Appuie sur <b>Ajouter</b>, en bas à droite.</span></li><li><span>En bas de l'écran, fais glisser la barre d'outils vers la gauche jusqu'à <b>Format</b> (ou <b>Ratio</b>).</span></li><li><span>Choisis <b>9:16</b>. Valide avec la coche <b>✓</b>.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur <b>Créer un projet</b>. Clique sur <b>Importer</b> (en haut à gauche) et choisis les vidéos de ton dossier. <b>Fais glisser</b> chaque vidéo, dans l'ordre, sur la <b>timeline</b> en bas. Sous la vidéo, clique sur <b>Ratio</b> et choisis <b>9:16</b>.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>La vidéo est <b>haute et étroite</b>, comme sur TikTok. En bas, tes clips sont rangés les uns à côté des autres sur la <b>timeline</b>.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Pour bouger dans la vidéo :</b> fais glisser la timeline avec ton doigt. <b>Pour zoomer :</b> écarte deux doigts sur la timeline.</p></div>
+<label class="done"><input type="checkbox" data-k="done1" data-step="1"><span>Étape 1 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#source">← Retour</a><a class="btn" href="#e2">Étape 2 →</a></nav>
+</section>
+<section class="view" id="e2" hidden>
+<header class="sh"><span class="num">Étape 2 sur 9</span><h2>Couper les passages ratés</h2><span class="time">Temps conseillé : 15 min</span></header>
+<p>On enlève les débuts ratés, les rires, les « euh » et les silences.</p>
+<h3>A. Raccourcir le début ou la fin d'un clip</h3>
+<ol class="steps"><li><span>Touche le clip sur la timeline. Il s'entoure d'un <b>cadre blanc</b>.</span></li><li><span>Pose ton doigt sur le <b>bord blanc</b>, à gauche ou à droite.</span></li><li><span>Fais glisser le bord vers le milieu du clip. Lâche.</span></li></ol>
+<h3>B. Enlever un passage au milieu d'un clip</h3>
+<ol class="steps"><li><span>Place la <b>ligne blanche</b> au <b>début</b> du passage raté.</span></li><li><span>Touche le clip, puis appuie sur <b>Fractionner</b>.</span></li><li><span>Place la ligne blanche à la <b>fin</b> du passage raté.</span></li><li><span>Appuie encore sur <b>Fractionner</b>.</span></li><li><span>Touche le petit morceau du milieu, puis appuie sur <b>Supprimer</b> (la poubelle).</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur le clip. Place la ligne blanche, puis clique sur l'icône <b>Fractionner</b> au-dessus de la timeline (ou <b>Ctrl + B</b>). Pour supprimer un morceau : clique dessus, puis appuie sur la touche <b>Suppr</b> du clavier. <b>Annuler</b> : <b>Ctrl + Z</b>.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Quand tu regardes la vidéo avec ▶, <b>il n'y a plus de blanc ni de passage raté</b>.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Tu t'es trompé ?</b> Appuie sur la flèche <b>Annuler ↶</b> en haut de l'écran. <b>Règle d'or :</b> un plan ne dure pas plus de <b>5 secondes</b> sans qu'il se passe quelque chose.</p></div>
+<label class="done"><input type="checkbox" data-k="done2" data-step="2"><span>Étape 2 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e1">← Retour</a><a class="btn" href="#e3">Étape 3 →</a></nav>
+</section>
+<section class="view" id="e3" hidden>
+<header class="sh"><span class="num">Étape 3 sur 9</span><h2>Ranger les clips dans l'ordre</h2><span class="time">Temps conseillé : 5 min</span></header>
+<ol class="steps"><li><span>Garde ton doigt <b>appuyé</b> sur un clip pendant 1 seconde. Les clips deviennent de petits carrés.</span></li><li><span>Sans lâcher, fais glisser le clip à sa nouvelle place.</span></li><li><span>Lâche.</span></li></ol>
+<p><b>L'ordre à suivre :</b></p>
+<ol class="steps"><li><span><b>L'accroche</b> (les 3 premières secondes) : une phrase choc. Exemple : « Cette boisson, tu ne l'as jamais goûtée… »</span></li><li><span><b>La présentation</b> : le nom, le goût, la bouteille.</span></li><li><span><b>Les arguments</b> : pourquoi elle plaît aux ados + ta <b>contrainte</b> tirée au sort.</span></li><li><span><b>Le magasin</b> : où on l'achète et à quel prix.</span></li><li><span><b>La fin</b> : le slogan + « Fonce la goûter ! »</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur un clip, <b>garde le clic enfoncé</b> et fais-le glisser à sa nouvelle place sur la timeline.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Quand tu regardes la vidéo avec ▶, les passages arrivent <b>dans cet ordre</b>.</p></div>
+<label class="done"><input type="checkbox" data-k="done3" data-step="3"><span>Étape 3 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e2">← Retour</a><a class="btn" href="#e4">Étape 4 →</a></nav>
+</section>
+<section class="view" id="e4" hidden>
+<header class="sh"><span class="num">Étape 4 sur 9</span><h2>Fond vert : changer le décor</h2><span class="time">Temps conseillé : 15 min</span></header>
+<p>Le fond vert permet de te mettre <b>n'importe où</b> : dans un magasin, sur une plage, dans une usine de boissons… CapCut enlève le vert et met une <b>autre image</b> derrière toi.</p>
+<h3>A. Choisir ton nouveau fond</h3>
+<ol class="steps"><li><span>Choisis une <b>photo</b> ou une <b>vidéo</b> qui va avec ta boisson (un rayon de magasin, une plage, une salle de sport…).</span></li><li><span>Tu peux prendre une photo <b>toi-même</b>, ou utiliser la <b>Bibliothèque</b> de CapCut (dans <b>Ajouter</b>, onglet <b>Bibliothèque</b>).</span></li><li><span>Vérifie qu'elle est dans ta galerie (ou dans ton dossier sur l'ordinateur).</span></li></ol>
+<h3>B. Mettre le fond sous ta vidéo</h3>
+<ol class="steps"><li><span>Sur la timeline, touche le clip filmé devant le <b>fond vert</b>.</span></li><li><span>En bas, appuie sur <b>Incrustation</b> (parfois <b>Superposition</b>). Le clip monte sur une <b>deuxième ligne</b>.</span></li><li><span>Sur la ligne du bas, appuie sur le <b>+</b> et ajoute ton <b>nouveau fond</b> (photo ou vidéo).</span></li><li><span>Tire sur les bords du fond pour qu'il dure <b>aussi longtemps</b> que ton clip.</span></li></ol>
+<h3>C. Faire disparaître le vert</h3>
+<ol class="steps"><li><span>Touche ton clip <b>fond vert</b> (la ligne du haut).</span></li><li><span>En bas, appuie sur <b>Supprimer l'arrière-plan</b> (ou <b>Retirer l'arrière-plan</b>).</span></li><li><span>Appuie sur <b>Incrustation chroma</b> (ou <b>Chroma key</b>).</span></li><li><span>Un <b>petit rond</b> apparaît sur la vidéo. Fais-le glisser <b>sur le vert</b>.</span></li><li><span>Appuie sur <b>Intensité</b>. Monte le curseur <b>doucement</b> jusqu'à ce que le vert disparaisse.</span></li><li><span>Si tes bords deviennent transparents, <b>redescends un peu</b>. Appuie sur <b>Ombre</b> pour lisser les bords.</span></li><li><span>Valide avec la coche <b>✓</b>.</span></li><li><span>Si le clip est trop grand ou mal placé : <b>écarte deux doigts</b> sur la vidéo pour l'ajuster.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Fais glisser ton <b>fond</b> sur la ligne principale de la timeline, puis ton <b>clip fond vert</b> <b>au-dessus</b>, sur une deuxième ligne. Clique sur le clip fond vert. Dans le panneau de <b>droite</b> : <b>Vidéo</b> → <b>Supprimer l'arrière-plan</b> → coche <b>Incrustation chroma</b>. Clique sur la <b>pipette</b>, puis sur le vert de la vidéo. Monte <b>Intensité</b> jusqu'à ce que le vert disparaisse, puis règle <b>Ombre</b>.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p><b>Plus de vert du tout.</b> On te voit devant ton nouveau décor, avec des bords propres.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Si vous devez refilmer devant le fond vert :</b> le tissu doit être <b>bien tendu</b> (sans plis), <b>bien éclairé</b>, et vous vous placez <b>à 1 mètre devant</b>. <b>Pas de vêtement vert</b>, pas de bouteille verte : sinon, ça disparaît aussi !</p></div>
+<div class="box warn"><span class="lab">Attention</span><p><b>Pas d'image trouvée sur Internet</b> (Google Images) : elles appartiennent à quelqu'un. Prends tes propres photos ou la Bibliothèque de CapCut.</p></div>
+<label class="done"><input type="checkbox" data-k="done4" data-step="4"><span>Étape 4 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e3">← Retour</a><a class="btn" href="#e5">Étape 5 →</a></nav>
+</section>
+<section class="view" id="e5" hidden>
+<header class="sh"><span class="num">Étape 5 sur 9</span><h2>Écrire des textes sur la vidéo</h2><span class="time">Temps conseillé : 10 min</span></header>
+<div class="box swap"><span class="lab">Changement</span><p><b>On échange les rôles !</b> L'élève B prend le téléphone (ou la souris), l'élève A lit le tuto.</p></div>
+<p>À écrire : <b>le nom</b> de la boisson, <b>le prix</b>, <b>le slogan</b>.</p>
+<ol class="steps"><li><span>Place la <b>ligne blanche</b> là où le texte doit apparaître.</span></li><li><span>En bas, appuie sur <b>Texte</b>.</span></li><li><span>Appuie sur <b>Ajouter du texte</b>.</span></li><li><span>Tape ton texte. Valide avec la coche <b>✓</b>.</span></li><li><span>Pour changer la police ou la couleur : touche le texte, puis <b>Style</b>.</span></li><li><span>Pour déplacer le texte : fais-le glisser avec ton doigt.</span></li><li><span>Pour l'agrandir : écarte deux doigts dessus.</span></li><li><span>Sur la timeline, le texte est une <b>barre de couleur</b>. Tire sur ses bords pour qu'il reste <b>au moins 2 secondes</b>.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur l'onglet <b>Texte</b> en haut à gauche, puis fais glisser <b>Texte par défaut</b> sur la timeline. Écris ton texte dans le panneau de <b>droite</b>. Tire les bords de la barre de texte pour régler sa durée.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Le texte apparaît sur la vidéo, <b>bien lisible</b>, au bon moment.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Règles :</b> maximum <b>6 mots</b> à la fois. <b>Vérifie l'orthographe</b> : une faute fait perdre des clients !</p></div>
+<label class="done"><input type="checkbox" data-k="done5" data-step="5"><span>Étape 5 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e4">← Retour</a><a class="btn" href="#e6">Étape 6 →</a></nav>
+</section>
+<section class="view" id="e6" hidden>
+<header class="sh"><span class="num">Étape 6 sur 9</span><h2>Mettre les sous-titres</h2><span class="time">Temps conseillé : 10 min</span></header>
+<p>Beaucoup de gens regardent sans le son. Les sous-titres sont <b>obligatoires</b>.</p>
+<ol class="steps"><li><span>Fais glisser la timeline tout au <b>début</b> de la vidéo.</span></li><li><span>En bas, appuie sur <b>Texte</b>.</span></li><li><span>Appuie sur <b>Sous-titres automatiques</b> (ou <b>Légendes auto</b>).</span></li><li><span>Choisis la langue <b>Français</b>.</span></li><li><span>Appuie sur <b>Commencer</b> et attends.</span></li><li><span><b>Relis chaque sous-titre.</b> Pour corriger un mot : touche le sous-titre, puis <b>Modifier</b>.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur l'onglet <b>Légendes</b> (ou <b>Sous-titres</b>) en haut, puis <b>Légendes automatiques</b>. Choisis <b>Français</b> et clique sur <b>Générer</b>. Corrige les mots dans le panneau de droite.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Les phrases que vous dites s'écrivent en bas de la vidéo, <b>sans faute</b>, et ne cachent pas vos textes de l'étape 5.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Attention :</b> l'appli se trompe souvent sur le <b>nom de ta boisson</b>. Vérifie-le à chaque fois.</p></div>
+<label class="done"><input type="checkbox" data-k="done6" data-step="6"><span>Étape 6 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e5">← Retour</a><a class="btn" href="#e7">Étape 7 →</a></nav>
+</section>
+<section class="view" id="e7" hidden>
+<header class="sh"><span class="num">Étape 7 sur 9</span><h2>Musique et bruitages</h2><span class="time">Temps conseillé : 10 min</span></header>
+<h3>A. Mettre une musique</h3>
+<ol class="steps"><li><span>Fais glisser la timeline tout au <b>début</b>.</span></li><li><span>En bas, appuie sur <b>Audio</b>, puis sur <b>Sons</b>.</span></li><li><span>Écoute quelques musiques. Choisis-en une qui va avec ta boisson.</span></li><li><span>Appuie sur le <b>+</b> à côté de la musique.</span></li></ol>
+<h3>B. Baisser le volume de la musique</h3>
+<ol class="steps"><li><span>Touche la <b>barre de musique</b> sur la timeline.</span></li><li><span>Appuie sur <b>Volume</b>.</span></li><li><span>Descends le curseur vers <b>20 ou 30</b>. Valide avec <b>✓</b>.</span></li></ol>
+<h3>C. Couper la musique à la fin</h3>
+<ol class="steps"><li><span>Place la ligne blanche à la <b>fin</b> de ta vidéo.</span></li><li><span>Touche la barre de musique, puis <b>Fractionner</b>.</span></li><li><span>Touche le morceau de musique en trop, puis <b>Supprimer</b>.</span></li></ol>
+<h3>D. Ajouter des bruitages (pour le fun !)</h3>
+<ol class="steps"><li><span>Place la ligne blanche au bon moment (par exemple quand tu ouvres la bouteille).</span></li><li><span>Appuie sur <b>Audio</b>, puis <b>Effets sonores</b>.</span></li><li><span>Tape un mot dans la recherche : <b>canette</b>, <b>glaçons</b>, <b>pschitt</b>, <b>applaudissements</b>…</span></li><li><span>Écoute, puis appuie sur <b>+</b> pour l'ajouter.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur l'onglet <b>Audio</b> en haut, choisis une musique et fais-la glisser sous tes clips. Clique sur la barre de musique : le <b>Volume</b> se règle dans le panneau de <b>droite</b>. Les bruitages sont dans <b>Audio</b> → <b>Effets sonores</b>.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>On entend la musique <b>doucement</b> et on comprend bien <b>vos voix</b> par-dessus. La musique s'arrête en même temps que la vidéo.</p></div>
+<div class="box warn"><span class="lab">Attention</span><p><b>Interdit :</b> une chanson de ton téléphone ou de YouTube. Prends <b>seulement</b> les musiques de CapCut.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Bonus voix off :</b> pour parler sur des images de la boisson, appuie sur <b>Audio</b>, puis <b>Voix off</b>. Garde le bouton micro appuyé pendant que tu parles.</p></div>
+<label class="done"><input type="checkbox" data-k="done7" data-step="7"><span>Étape 7 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e6">← Retour</a><a class="btn" href="#e8">Étape 8 →</a></nav>
+</section>
+<section class="view" id="e8" hidden>
+<header class="sh"><span class="num">Étape 8 sur 9</span><h2>Transitions (si tu as le temps)</h2><span class="time">Temps conseillé : 5 min</span></header>
+<ol class="steps"><li><span>Sur la timeline, entre deux clips, touche le <b>petit carré blanc</b>.</span></li><li><span>Choisis <b>Fondu</b>.</span></li><li><span>Appuie sur <b>Appliquer à tout</b>, puis la coche <b>✓</b>.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur l'onglet <b>Transitions</b> en haut. Fais glisser <b>Fondu</b> entre deux clips sur la timeline.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>Le passage d'un clip à l'autre est <b>plus doux</b>.</p></div>
+<div class="box tip"><span class="lab">Astuce</span><p><b>Règle :</b> une seule sorte de transition. Trop d'effets, ça fait brouillon.</p></div>
+<label class="done"><input type="checkbox" data-k="done8" data-step="8"><span>Étape 8 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e7">← Retour</a><a class="btn" href="#e9">Étape 9 →</a></nav>
+</section>
+<section class="view" id="e9" hidden>
+<header class="sh"><span class="num">Étape 9 sur 9</span><h2>Exporter la vidéo</h2><span class="time">Temps conseillé : 5 min</span></header>
+<ol class="steps"><li><span>Va tout au <b>bout</b> de la timeline. Si tu vois une petite vidéo avec le logo CapCut, touche-la et appuie sur <b>Supprimer</b>.</span></li><li><span>Regarde ta vidéo <b>en entier</b>, avec le son. Fais la <b>checklist</b> ci-dessous.</span></li><li><span>Appuie sur <b>Exporter</b>, en haut à droite (flèche vers le haut).</span></li><li><span>Si on te demande une qualité, choisis <b>1080p</b>.</span></li><li><span><b>Attends.</b> Ne ferme pas l'appli. Ne verrouille pas le téléphone.</span></li><li><span>À la fin, appuie sur <b>Terminé</b>. <b>Ne publie pas</b> la vidéo.</span></li><li><span>Envoie la vidéo au professeur comme il l'a demandé. Nom du fichier : <b>NomBoisson_Prénom1_Prénom2</b>.</span></li></ol>
+<div class="box pc"><span class="lab">Sur ordinateur (appareil photo)</span><p>Clique sur <b>Exporter</b> en haut à droite. Écris le nom du fichier : <b>NomBoisson_Prénom1_Prénom2</b>. Choisis <b>1080p</b>, puis le <b>dossier</b> de ta boisson. Clique sur <b>Exporter</b> et attends la fin. Il n'y a pas de logo CapCut à enlever sur ordinateur.</p></div>
+<div class="box see"><span class="lab">Tu dois voir</span><p>La vidéo est dans la <b>galerie</b> du téléphone (ou dans ton <b>dossier</b> sur l'ordinateur), <b>sans logo CapCut à la fin</b>.</p></div>
+<label class="done"><input type="checkbox" data-k="done9" data-step="9"><span>Étape 9 finie</span></label>
+<nav class="pn"><a class="btn ghost" href="#e8">← Retour</a><a class="btn" href="#check">Checklist →</a></nav>
+</section>
+<section class="view" id="check" hidden>
+<header class="sh"><h2>Checklist avant de rendre</h2></header>
+<ul class="checks"><li><label><input type="checkbox" data-k="c5"><span>La vidéo est <b>verticale</b> (9:16).</span></label></li><li><label><input type="checkbox" data-k="c6"><span>Elle dure entre <b>45 s et 1 min 30</b>.</span></label></li><li><label><input type="checkbox" data-k="c7"><span>Les <b>3 premières secondes</b> donnent envie de regarder.</span></label></li><li><label><input type="checkbox" data-k="c8"><span>On voit et on entend le <b>nom</b> de la boisson.</span></label></li><li><label><input type="checkbox" data-k="c9"><span>On donne le <b>prix</b> et le <b>magasin</b>.</span></label></li><li><label><input type="checkbox" data-k="c10"><span>La <b>contrainte</b> tirée au sort est respectée.</span></label></li><li><label><input type="checkbox" data-k="c11"><span>Les <b>sous-titres</b> sont relus, sans faute.</span></label></li><li><label><input type="checkbox" data-k="c12"><span>La musique <b>ne couvre pas</b> les voix.</span></label></li><li><label><input type="checkbox" data-k="c13"><span>Le <b>fond vert</b> a complètement disparu.</span></label></li><li><label><input type="checkbox" data-k="c14"><span>Il n'y a <b>pas de logo CapCut</b> à la fin.</span></label></li><li><label><input type="checkbox" data-k="c15"><span>Pas de <b>nom de famille</b>, pas de <b>nom ni logo du lycée</b>.</span></label></li></ul>
+
+<nav class="pn"><a class="btn ghost" href="#e9">← Retour</a><a class="btn" href="#aide">Aide →</a></nav>
+</section>
+<section class="view" id="aide" hidden>
+<header class="sh"><h2>J'ai un problème</h2></header>
+<table class="stack"><thead><tr><th>Mon problème</th><th>Ce que je fais</th></tr></thead><tbody><tr><td>J'ai supprimé un clip par erreur.</td><td>J'appuie sur la flèche <b>Annuler ↶</b> en haut de l'écran.</td></tr><tr><td>Il y a des bandes noires autour de la vidéo.</td><td>Je touche le clip, puis j'écarte deux doigts sur la vidéo pour qu'elle remplisse l'écran.</td></tr><tr><td>Je n'entends pas nos voix.</td><td>Je baisse le volume de la musique (étape 7 B).</td></tr><tr><td>L'appli me demande de payer (« Pro »).</td><td>Je <b>n'accepte pas</b>. J'enlève l'effet ou la musique marqués <b>Pro</b> et j'en prends un autre.</td></tr><tr><td>Je ne retrouve plus mon projet.</td><td>J'ouvre CapCut : mes projets sont sur l'écran d'accueil, sous <b>Nouveau projet</b> (ou <b>Créer un projet</b> sur ordinateur).</td></tr><tr><td>L'ordinateur ne voit pas la carte SD.</td><td>Je retire la carte et je la remets bien à fond. Toujours rien ? J'appelle le professeur.</td></tr><tr><td>Mes vidéos de l'appareil photo ne s'ouvrent pas.</td><td>Je vérifie que je les ai <b>copiées</b> sur l'ordinateur (pas seulement ouvertes depuis la carte).</td></tr><tr><td>Il reste du vert autour de moi.</td><td>Je remonte <b>Intensité</b> un peu, puis <b>Ombre</b> (étape 4 C).</td></tr><tr><td>Mon corps devient transparent.</td><td>Je baisse <b>Intensité</b>. Si j'ai un vêtement vert, il faut refilmer.</td></tr><tr><td>Je ne trouve pas Incrustation chroma.</td><td>Je touche bien le clip <b>fond vert</b> (ligne du haut), puis <b>Supprimer l'arrière-plan</b>.</td></tr><tr><td>L'export s'arrête.</td><td>Je ferme les autres applis, je vérifie la batterie, puis je recommence l'étape 9.</td></tr><tr><td>Les sous-titres sont en anglais.</td><td>Je les supprime et je recommence l'étape 6 en choisissant <b>Français</b>.</td></tr></tbody></table>
+
+<nav class="pn"><a class="btn ghost" href="#check">← Retour</a></nav>
+</section>
+</main>
+<script>{
+const ids=["accueil","avant","source","e1","e2","e3","e4","e5","e6","e7","e8","e9","check","aide"];
+let st={};try{st=JSON.parse(localStorage.getItem('tutoCapcut')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('tutoCapcut',JSON.stringify(st))}catch(e){}};
+document.querySelectorAll('input[data-k]').forEach(i=>{i.checked=!!st[i.dataset.k];i.addEventListener('change',()=>{st[i.dataset.k]=i.checked;save();upd()})});
+let oi=0;document.querySelectorAll('.steps').forEach(ol=>{const o=oi++;ol.querySelectorAll('li').forEach((li,n)=>{const k='s'+o+'-'+n;if(st[k])li.classList.add('ok');li.addEventListener('click',()=>{st[k]=!st[k];li.classList.toggle('ok',st[k]);save()})})});
+function upd(){let d=0;for(let s=1;s<=9;s++){const ok=!!st['done'+s];if(ok)d++;const c=document.querySelector('.chips a[data-v="e'+s+'"]');if(c)c.classList.toggle('ok',ok)}
+document.getElementById('pb').style.width=(d/9*100)+'%';document.getElementById('pc').textContent=d+' / 9 étapes'}
+function show(){const h=location.hash.slice(1);const id=ids.includes(h)?h:'accueil';
+document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);
+document.querySelectorAll('.chips a').forEach(a=>a.classList.toggle('on',a.dataset.v===id));
+const on=document.querySelector('.chips a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();upd();
+}</script>
+</body></html>

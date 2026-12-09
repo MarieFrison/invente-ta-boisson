@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeu de rôles – Vendre ta boisson</title>
+<meta name="claude:search" content="Jeu de rôles guidé pour élèves de CAP commerce : un élève joue le vendeur, l'autre le client qui tire une carte secrète avec une objection. Méthode de vente en 5 étapes, échauffement « Dis-le en pro », antisèche avec ses arguments, chronomètre de 3 minutes et grille d'observation notée sur 8. Simulation de vente, entraînement oral, fiche activité.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, oral, comme une scène de théâtre au rayon boissons ; phrases courtes pour des CAP
+   IDEA: un jeu de cartes de magasin : on tire un client, on joue, on note
+   PICTURE: la scène vendeur / client devant le rayon, puis la carte client elle-même
+   COLOUR and TYPE: orange soda, aqua, citron vert ; Comic Sans partout (demande de l'enseignante)
+   LAYOUT: bandeau orange, puces d'étapes, une colonne de jeu */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16131f);--ink:light-dark(#1d1a2e,#f3f0fa);--soft:light-dark(#5b5670,#b7b1c9);--or:#ff5f2e;--orbg:light-dark(#ff6a2e,#c2410c);--aq:light-dark(#e3f7f4,#12332f);--card:light-dark(#f6f4fb,#221e2e);--line:light-dark(#e4e0ee,#353048);--ff:'Comic Sans MS','Comic Neue',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--ff);overflow-x:clip}
+h1,h2,h3{font-family:var(--ff);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+b{font-weight:700}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #c6f432;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--orbg);color:#fff;padding:14px max(4vw,14px) 0;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:12px;justify-content:space-between}.bar strong{font-size:20px}
+.who{font-size:14px;font-weight:700;opacity:.95;text-align:right}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips a{flex:none;min-height:44px;padding:0 14px;display:grid;place-items:center;border-radius:22px;background:rgba(255,255,255,.18);text-decoration:none;font-weight:700;font-size:15px;color:#fff}
+.chips a.on{background:#fff;color:#1d1a2e}
+main{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:26px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.lime{background:#c6f432;color:#1d1a2e}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0}.box p{margin:0}.lab{display:block;font-weight:700;font-size:14px;margin-bottom:2px}
+.tip{background:light-dark(#fff4d4,#3a3012)}.tip .lab{color:light-dark(#8a6400,#f5cf5c)}
+.warn{background:light-dark(#fde6e2,#3d1915)}.warn .lab{color:light-dark(#b42318,#ff9b8f)}
+.see{background:light-dark(#e3f6ea,#14321f)}.see .lab{color:light-dark(#1d7a44,#7fe0a6)}
+.sh h2{font-size:clamp(30px,5vw,42px)}.sub{color:var(--soft);margin:6px 0 18px}
+h3{font-size:22px;color:var(--or);margin:24px 0 8px}
+input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+</style>
+<div class="top"><div class="bar"><strong>Jeu de rôles</strong><span class="who" id="who"></span></div>
+<nav class="chips" id="chips" aria-label="Parties">
+<a href="#accueil" data-v="accueil">Départ</a><a href="#methode" data-v="methode">La méthode</a><a href="#echauffement" data-v="echauffement">Échauffement</a><a href="#carte" data-v="carte">Carte client</a><a href="#jeu" data-v="jeu">On joue !</a><a href="#grille" data-v="grille">On note</a><a href="#bilan" data-v="bilan">Bilan</a></nav></div>
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,50px);color:var(--or)}
+.hero svg{width:100%;max-height:360px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.role{background:var(--card);border-radius:16px;padding:14px}.role h4{margin:0 0 4px;font-size:19px}.role p{margin:0;font-size:15px}
+.role.v h4{color:var(--or)}.role.c h4{color:light-dark(#0e8a7a,#5fd6c4)}.role.o h4{color:light-dark(#5534c9,#b6a6ff)}
+.how{list-style:none;padding:0;counter-reset:h}.how li{counter-increment:h;display:flex;gap:12px;margin:10px 0}.how li::before{content:counter(h);flex:none;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:700}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.roles{grid-template-columns:1fr}}
+</style>
+<section class="view" id="accueil" hidden>
+<div class="hero"><div><h1>Vendre ta boisson en vrai</h1><p class="sub" style="font-size:19px">Ta boisson est prête, ta vidéo aussi. Maintenant, tu la vends à un client… <b>en face de toi !</b></p></div>
+<svg viewBox="0 0 360 300" role="img" aria-label="Un vendeur et un client devant un rayon de boissons">
+<rect x="20" y="40" width="320" height="200" rx="10" fill="light-dark(#f6f4fb,#221e2e)"/>
+<g fill="light-dark(#e4e0ee,#353048)"><rect x="20" y="100" width="320" height="6"/><rect x="20" y="170" width="320" height="6"/></g>
+<g id="cans"><rect x="40" y="66" width="18" height="34" rx="4" fill="#ff5f2e"/><rect x="62" y="66" width="18" height="34" rx="4" fill="#3cc3b0"/><rect x="84" y="66" width="18" height="34" rx="4" fill="#c6f432"/><rect x="106" y="66" width="18" height="34" rx="4" fill="#8f86ff"/></g>
+<use href="#cans" x="180"/><use href="#cans" x="60" y="70"/><use href="#cans" x="220" y="70"/>
+<rect x="128" y="18" width="104" height="30" rx="8" fill="#ff5f2e"/><text x="180" y="39" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Comic Sans MS,Comic Neue,sans-serif">Nouveau !</text>
+<ellipse cx="180" cy="288" rx="150" ry="8" fill="#000" opacity=".12"/>
+<g transform="translate(110 150)"><circle cx="0" cy="30" r="24" fill="#ffcf9e"/><rect x="-28" y="56" width="56" height="80" rx="20" fill="#ff5f2e"/><rect x="-14" y="70" width="28" height="12" rx="3" fill="#fff"/><path d="M-8 36 Q0 44 8 36" stroke="#1d1a2e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-8" cy="26" r="3" fill="#1d1a2e"/><circle cx="8" cy="26" r="3" fill="#1d1a2e"/></g>
+<g transform="translate(250 150)"><circle cx="0" cy="30" r="24" fill="#c98a5a"/><rect x="-28" y="56" width="56" height="80" rx="20" fill="#3cc3b0"/><circle cx="-8" cy="26" r="3" fill="#1d1a2e"/><circle cx="8" cy="26" r="3" fill="#1d1a2e"/><path d="M-7 40 H7" stroke="#1d1a2e" stroke-width="3" stroke-linecap="round"/></g>
+<g font-family="Comic Sans MS,Comic Neue,sans-serif" font-size="15" font-weight="700"><rect x="20" y="118" width="150" height="34" rx="14" fill="#fff" stroke="#ff5f2e" stroke-width="2"/><text x="95" y="140" text-anchor="middle" fill="#1d1a2e">Bonjour ! Je peux…</text>
+<rect x="196" y="118" width="144" height="34" rx="14" fill="#fff" stroke="#3cc3b0" stroke-width="2"/><text x="268" y="140" text-anchor="middle" fill="#1d1a2e">C'est trop cher !</text></g>
+</svg></div>
+<h3>Les rôles</h3>
+<div class="roles">
+<div class="role v"><h4>Le vendeur</h4><p>Tu es <b>équipier</b> dans le magasin. Tu présentes ta boisson et tu convaincs le client.</p></div>
+<div class="role c"><h4>Le client</h4><p>Tu tires une <b>carte secrète</b>. Tu joues le personnage et tu dis son <b>objection</b>.</p></div>
+<div class="role o"><h4>L'observateur</h4><p>Si vous êtes 3 : tu regardes, tu <b>notes</b> avec la grille. Sinon, c'est le client qui note.</p></div></div>
+<h3>Comment on joue</h3>
+<ol class="how"><li><span>On lit <b>la méthode</b> en 5 étapes.</span></li><li><span>On fait l'<b>échauffement</b> : 5 minutes pour parler « pro ».</span></li><li><span>Le client tire une <b>carte</b> et la lit <b>en secret</b>.</span></li><li><span>On lance le chrono : <b>3 minutes</b> de vente.</span></li><li><span>Le client (ou l'observateur) <b>note</b> avec la grille.</span></li><li><span>On <b>échange les rôles</b> et on recommence avec une nouvelle carte.</span></li></ol>
+<div class="pn"><span></span><a class="btn" href="#methode">La méthode →</a></div>
+</section>
+
+<style>
+.steps5{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:m}
+.steps5 li{counter-increment:m;background:var(--card);border-radius:16px;padding:14px 16px 14px 66px;position:relative}
+.steps5 li::before{content:counter(m);position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px}
+.steps5 h4{margin:0;font-size:20px}.steps5 .say{display:block;margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--bg);border:2px dashed var(--line);font-size:16px}
+</style>
+<section class="view" id="methode" hidden>
+<header class="sh"><h2>La méthode en 5 étapes</h2><p class="sub">Le vendeur suit ces 5 étapes, dans l'ordre. Lis-les à voix haute avec ton binôme.</p></header>
+<ol class="steps5">
+<li><h4>J'accueille</h4>Je souris, je regarde le client, je dis bonjour.<span class="say">« Bonjour ! Je peux vous aider ? »</span></li>
+<li><h4>Je découvre son besoin</h4>Je pose <b>une question</b> pour savoir ce qu'il cherche. J'écoute la réponse.<span class="say">« C'est pour vous ou pour offrir ? » · « Vous la boirez quand ? »</span></li>
+<li><h4>J'argumente</h4>Je dis le <b>nom</b> et le <b>prix</b>. Je donne <b>2 ou 3 arguments</b> qui vont avec SON besoin.<span class="say">« Elle est sans sucre ajouté, <b>donc</b> vous pouvez en boire après le sport. »</span></li>
+<li><h4>Je réponds à l'objection</h4>Je reste calme. Je dis « je comprends », puis je donne un argument ou une solution.<span class="say">« Je comprends. Justement, … Vous voulez la goûter ? »</span></li>
+<li><h4>Je conclus</h4>Je propose quelque chose (goûter, acheter, revenir). Je remercie et je dis au revoir.<span class="say">« Je vous en mets deux ? Merci, bonne journée ! »</span></li>
+</ol>
+<div class="box warn"><span class="lab">Interdit au vendeur</span><p>Tutoyer le client, dire « ouais », couper la parole, s'énerver, mentir sur le produit.</p></div>
+<div class="pn"><a class="btn ghost" href="#accueil">← Retour</a><a class="btn" href="#echauffement">Échauffement →</a></div>
+</section>
+
+<style>
+.pro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.pro button{min-height:110px;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.pro .bad{font-size:19px;font-weight:700;text-decoration:line-through;text-decoration-color:#ff5f2e}
+.pro .good{display:none;color:light-dark(#1d7a44,#7fe0a6);font-weight:700}
+.pro .hint{font-size:14px;color:var(--soft)}
+.pro button.open .good{display:block}.pro button.open .hint{display:none}.pro button.open{border-color:#2e9e5b}
+@media(max-width:600px){.pro{grid-template-columns:1fr}}
+</style>
+<section class="view" id="echauffement" hidden>
+<header class="sh"><h2>Échauffement : dis-le en pro</h2><p class="sub">Chacun à son tour lit la phrase barrée et propose une phrase <b>polie et professionnelle</b>. Ensuite, touche la carte pour voir une réponse possible.</p></header>
+<div class="pro" id="pro"></div>
+<div class="pn"><a class="btn ghost" href="#methode">← Retour</a><a class="btn" href="#carte">Tirer une carte client →</a></div>
+</section>
+
+<style>
+.ccard{border-radius:22px;padding:22px;background:light-dark(#e3f7f4,#12332f);border:3px solid #3cc3b0;margin:14px 0;position:relative}
+.ccard .lvl{position:absolute;top:16px;right:18px;font-weight:700;font-size:14px;background:var(--bg);padding:4px 10px;border-radius:12px}
+.ccard h3{margin:0 0 4px;color:var(--ink);font-size:26px;padding-right:110px}
+.ccard .row{margin:10px 0}.ccard .k{display:block;font-size:14px;font-weight:700;color:light-dark(#0e8a7a,#5fd6c4)}
+.ccard .q{font-size:20px;font-weight:700}
+.hidden-card{border-radius:22px;padding:40px 20px;background:var(--card);border:3px dashed var(--line);text-align:center;margin:14px 0}
+.hidden-card .big{font-size:56px;line-height:1}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="view" id="carte" hidden>
+<header class="sh"><h2>La carte client</h2><p class="sub"><b>Seul le client</b> regarde l'écran. Le vendeur se retourne !</p></header>
+<div id="cardZone"></div>
+<div class="acts"><button class="btn" id="draw" type="button">Tirer une carte</button><button class="btn ghost" id="hide" type="button">Cacher la carte</button></div>
+<div class="box tip"><span class="lab">Conseil au client</span><p>Joue ton personnage, mais <b>laisse une chance</b> au vendeur. Si sa réponse à ton objection est bonne, accepte d'acheter ou de goûter.</p></div>
+<div class="pn"><a class="btn ghost" href="#echauffement">← Retour</a><a class="btn" href="#jeu">On joue ! →</a></div>
+</section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:start}
+.timer{background:var(--card);border-radius:20px;padding:16px;text-align:center;position:sticky;top:150px}
+.timer svg{width:180px;height:180px}.timer .t{font-size:44px;font-weight:700;fill:var(--ink)}
+.timer .acts{justify-content:center;margin-top:8px}
+.cheat{background:var(--card);border-radius:18px;padding:16px}
+.cheat h4{margin:12px 0 4px;color:var(--or);font-size:17px}.cheat h4:first-child{margin-top:0}
+.cheat p{margin:0}.cheat ul{margin:4px 0 0;padding-left:20px}
+.mini{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.mini li label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+input[type=checkbox]{flex:none;width:26px;height:26px;accent-color:var(--or)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:700px){.game{grid-template-columns:1fr}.timer{position:static;order:-1}}
+</style>
+<section class="view" id="jeu" hidden>
+<header class="sh"><h2>On joue !</h2><p class="sub">Le client lance le chrono et dit sa première phrase. Le vendeur peut jeter un œil à son antisèche.</p></header>
+<div class="game">
+<div class="cheat" id="cheat"></div>
+<div class="timer"><svg viewBox="0 0 180 180" aria-label="Chronomètre"><circle cx="90" cy="90" r="78" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="ring" cx="90" cy="90" r="78" fill="none" stroke="#ff5f2e" stroke-width="12" stroke-linecap="round" transform="rotate(-90 90 90)" stroke-dasharray="490.1" stroke-dashoffset="0"/><text id="tt" class="t" x="90" y="104" text-anchor="middle">3:00</text></svg>
+<div class="acts"><button class="btn" id="go" type="button">Démarrer</button><button class="btn ghost" id="rz" type="button">Remettre</button></div>
+<p id="tmsg" style="margin:8px 0 0;font-weight:700"></p></div>
+</div>
+<details><summary>Modifier ma boisson et mes arguments</summary>
+<p class="sub" style="margin:0">Ces infos viennent de l'application « Invente ta boisson » quand elle est sur le même site. Sinon, remplis-les ici.</p>
+<label class="f" for="fNom">Nom de la boisson</label><input type="text" id="fNom" maxlength="40">
+<label class="f" for="fPrix">Prix et format (ex. 1,49 € la canette de 33 cl)</label><input type="text" id="fPrix" maxlength="60">
+<label class="f" for="fA1">Argument 1</label><input type="text" id="fA1" maxlength="120">
+<label class="f" for="fA2">Argument 2</label><input type="text" id="fA2" maxlength="120">
+<label class="f" for="fA3">Argument 3</label><input type="text" id="fA3" maxlength="120">
+</details>
+<div class="pn"><a class="btn ghost" href="#carte">← Retour</a><a class="btn" href="#grille">On note →</a></div>
+</section>
+
+<style>
+.grid{list-style:none;padding:0;margin:0}.grid li{border-bottom:1px solid var(--line)}
+.grid label{display:flex;gap:14px;align-items:center;min-height:54px;cursor:pointer;padding:6px 0}
+.grid .st{flex:none;font-size:13px;font-weight:700;background:var(--aq);border-radius:10px;padding:2px 8px}
+.score{display:flex;align-items:center;gap:16px;margin:20px 0;padding:16px;border-radius:18px;background:var(--card)}
+.score .n{font-size:48px;font-weight:700;color:var(--or);white-space:nowrap}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.names{grid-template-columns:1fr}}
+</style>
+<section class="view" id="grille" hidden>
+<header class="sh"><h2>On note le vendeur</h2><p class="sub">Le client (ou l'observateur) coche ce que le vendeur <b>a vraiment fait</b>. On est juste : ni trop gentil, ni trop sévère.</p></header>
+<div class="names"><div><label class="f" for="nV">Prénom du vendeur</label><input type="text" id="nV" maxlength="30"></div><div><label class="f" for="nC">Prénom du client / observateur</label><input type="text" id="nC" maxlength="30"></div></div>
+<ul class="grid" id="grid"></ul>
+<div class="score"><span class="n" id="sc">0 / 8</span><span id="scm">Coche les cases.</span></div>
+<label class="f" for="conseil">Un conseil pour la prochaine fois (une phrase)</label><textarea id="conseil" rows="2" maxlength="200" placeholder="Ex. : Pose une question au client avant de présenter la boisson."></textarea>
+<div class="pn"><a class="btn ghost" href="#jeu">← Retour</a><button class="btn lime" id="saveP" type="button">Enregistrer et échanger les rôles ↻</button></div>
+<p id="savedMsg" style="font-weight:700"></p>
+</section>
+
+<style>
+.hist{width:100%;border-collapse:collapse;margin:10px 0}.hist th{background:var(--ink);color:var(--bg);text-align:left;padding:10px}.hist td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.hist td.n{white-space:nowrap;font-weight:700;color:var(--or)}
+@media(max-width:600px){.hist{font-size:15px}.hist thead{display:none}.hist tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.hist td{border:0;padding:2px 0}}
+</style>
+<section class="view" id="bilan" hidden>
+<header class="sh"><h2>Bilan des passages</h2><p class="sub">Tous les passages enregistrés sur cet appareil. Copiez le bilan pour le donner au professeur.</p></header>
+<div id="histZone"></div>
+<div class="acts" style="margin-top:14px"><button class="btn" id="copy" type="button">Copier le bilan</button><button class="btn ghost" id="clear" type="button">Tout effacer</button></div>
+<p id="copyMsg" style="font-weight:700"></p>
+<div class="pn"><a class="btn ghost" href="#grille">← Retour</a><a class="btn" href="#carte">Nouvelle carte →</a></div>
+</section>
+</main>
+
+<script>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="jeuDeRoles";
+let R={card:null,shown:false,hist:[],g:{},me:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d)R=Object.assign(R,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+
+/* données de l'appli Invente ta boisson (même site) */
+let B={};try{B=JSON.parse(localStorage.getItem("inventeBoisson")||"{}")||{}}catch(e){}
+const num=v=>parseFloat(String(v??"").replace(",",".").replace(/\s|€/g,""));
+const eur=v=>isNaN(v)?"":v.toFixed(2).replace(".",",")+" €";
+const emb=()=>B.emb==="verre"?"la bouteille":"la canette";
+const def={nom:(B.nom||"").trim(),prix:B.prix?`${eur(num(B.prix))} ${emb()} de ${B.fmt||33} cl`:"",
+ a:[0,1,2].map(i=>{const a=B.a||{},c=(a["c"+i]||"").trim(),v=(a["v"+i]||"").trim();return c?c+(v?", donc "+v:""):""}),
+ acc:((B.a||{}).acc||"").trim(),obj:((B.a||{}).obj||"").trim()};
+const me=()=>({nom:R.me.nom??def.nom,prix:R.me.prix??def.prix,a:[0,1,2].map(i=>(R.me["a"+i]??def.a[i]))});
+
+/* échauffement */
+const PRO=[["Ouais, quoi ?","Bonjour ! Je peux vous aider ?"],["Chais pas.","Je vais me renseigner, je reviens tout de suite."],["C'est pas mon rayon.","Je vous accompagne jusqu'au bon rayon."],["C'est écrit dessus.","Je vous montre : le prix est ici, sur l'étiquette."],["Bah prenez-en une autre.","Je comprends. Vous voulez la goûter avant ?"],["Y en a plus.","Elle revient jeudi. Je peux vous en mettre de côté ?"],["Attendez, j'suis occupé.","Je termine et je suis à vous dans une minute."],["Ciao !","Merci, bonne journée, à bientôt !"]];
+$("pro").innerHTML=PRO.map(([b,g],i)=>`<button type="button" data-i="${i}" aria-expanded="false"><span class="bad">« ${esc(b)} »</span><span class="hint">Touche pour voir une réponse pro</span><span class="good">« ${esc(g)} »</span></button>`).join("");
+$("pro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+
+/* cartes clients */
+const CARDS=[
+{n:"Léa, 15 ans",lvl:1,who:"Lycéenne, toujours pressée.",sit:"Tu passes au magasin avant de prendre le bus.",say:"Je cherche un truc à boire, vite fait.",obj:"J'ai pas le temps, mon bus part dans 5 minutes !",ok:"Tu achètes si le vendeur va droit au but : le nom, le prix, un argument."},
+{n:"Yanis, 17 ans",lvl:1,who:"Joue au foot trois fois par semaine.",sit:"Tu sors de l'entraînement, tu as très soif.",say:"Bonjour, vous avez un truc pour après le sport ?",obj:"Ça marche vraiment pour le sport, ou c'est juste de la pub ?",ok:"Tu achètes si le vendeur te parle des ingrédients ou d'une qualité précise."},
+{n:"Inès, 20 ans",lvl:2,who:"Étudiante, petit budget.",sit:"Tu regardes le rayon sans rien prendre.",say:"Non merci, je regarde juste…",obj:"C'est trop cher pour une canette.",ok:"Tu acceptes de goûter si le vendeur reste poli et donne une vraie raison au prix."},
+{n:"M. Martin, 45 ans",lvl:2,who:"Papa de deux ados.",sit:"Tu fais les courses pour les goûters de la semaine.",say:"Bonjour. Mes enfants m'ont parlé d'une nouvelle boisson…",obj:"Il y a beaucoup trop de sucre là-dedans, non ?",ok:"Tu achètes si le vendeur te montre l'étiquette ou parle des ingrédients."},
+{n:"Tom, 16 ans",lvl:2,who:"Gamer, joue tous les soirs.",sit:"Tu cherches une boisson pour tes soirées en ligne.",say:"Salut, elle donne de l'énergie votre boisson ?",obj:"Il y a de la caféine ? Ma mère ne veut pas.",ok:"Tu achètes si le vendeur répond honnêtement et te propose une solution."},
+{n:"Mme Durand, 70 ans",lvl:2,who:"Grand-mère, curieuse.",sit:"Tu cherches un petit cadeau pour ton petit-fils.",say:"Bonjour jeune homme / jeune fille, c'est quoi cette canette ?",obj:"Je ne connais pas cette marque. C'est sérieux ?",ok:"Tu achètes si le vendeur est patient, parle lentement et te rassure."},
+{n:"Karim, 30 ans",lvl:3,who:"Fidèle à la même marque depuis 10 ans.",sit:"Tu passes devant la tête de gondole.",say:"Moi, je prends toujours la même boisson.",obj:"Pourquoi je changerais ? La mienne est très bien.",ok:"Tu acceptes de goûter si le vendeur ne critique pas ta marque et donne un argument nouveau."},
+{n:"Sarah, 25 ans",lvl:3,who:"Organise un anniversaire samedi.",sit:"Tu as besoin de beaucoup de boissons.",say:"Bonjour, elle existe en grande bouteille ?",obj:"En canette, il m'en faudrait 30… c'est compliqué.",ok:"Tu achètes si le vendeur propose une solution : un pack, une commande, le drive…"},
+{n:"M. Lopez, 50 ans",lvl:3,who:"Client agacé.",sit:"Tu cherches le rayon boissons depuis 5 minutes.",say:"Enfin quelqu'un ! Ça fait 5 minutes que je tourne !",obj:"Et en plus, votre nouvelle boisson, je suis sûr que c'est chimique.",ok:"Tu te calmes si le vendeur s'excuse, reste calme et t'écoute."}];
+const STARS=["","★ Facile","★★ Moyen","★★★ Difficile"];
+function cardHTML(c){return `<article class="ccard"><span class="lvl">${STARS[c.lvl]}</span><h3>${esc(c.n)}</h3><p style="margin:0">${esc(c.who)}</p>
+<div class="row"><span class="k">La situation</span>${esc(c.sit)}</div>
+<div class="row"><span class="k">Ta première phrase</span><span class="q">« ${esc(c.say)} »</span></div>
+<div class="row"><span class="k">Ton objection (à dire pendant la vente)</span><span class="q">« ${esc(c.obj)} »</span></div>
+<div class="row"><span class="k">Secret : quand est-ce que tu acceptes ?</span>${esc(c.ok)}</div></article>`}
+function showCard(){const c=CARDS[R.card];
+$("cardZone").innerHTML=c==null?`<div class="hidden-card"><div class="big">🃏</div><p><b>Appuie sur « Tirer une carte ».</b></p></div>`:
+ R.shown?cardHTML(c):`<div class="hidden-card"><div class="big">🤫</div><p><b>Carte cachée : ${esc(c.n)}</b><br>Le client peut la revoir en appuyant sur « Montrer ».</p></div>`;
+$("hide").textContent=R.shown?"Cacher la carte":"Montrer la carte";$("hide").hidden=c==null}
+$("draw").addEventListener("click",()=>{let i;do{i=Math.floor(Math.random()*CARDS.length)}while(i===R.card&&CARDS.length>1);R.card=i;R.shown=true;save();showCard();renderCheat()});
+$("hide").addEventListener("click",()=>{R.shown=!R.shown;save();showCard()});
+
+/* antisèche vendeur */
+function renderCheat(){const m=me(),c=CARDS[R.card];const args=m.a.filter(x=>x&&x.trim());
+$("cheat").innerHTML=`<h4>Ma boisson</h4><p><b>${esc(m.nom||"(nom à remplir plus bas)")}</b>${m.prix?" · "+esc(m.prix):""}</p>
+<h4>Mes arguments</h4>${args.length?`<ul>${args.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:`<p>(À remplir plus bas.)</p>`}
+<h4>Les 5 étapes (coche au fur et à mesure)</h4><ul class="mini">${["J'accueille","Je découvre son besoin","J'argumente","Je réponds à l'objection","Je conclus"].map((t,i)=>`<li><label><input type="checkbox" class="m5"><span>${i+1}. ${t}</span></label></li>`).join("")}</ul>
+<h4>Phrases utiles</h4><p>« Je comprends… » · « Justement… » · « Vous voulez la goûter ? » · « Je vous en mets combien ? »</p>
+${c!=null?`<h4>Le client</h4><p>${esc(c.n)} (${STARS[c.lvl]})</p>`:""}`}
+const fields={fNom:"nom",fPrix:"prix",fA1:"a0",fA2:"a1",fA3:"a2"};
+for(const [id,k] of Object.entries(fields)){const el=$(id),m=me();el.value=k.startsWith("a")?m.a[+k[1]]:m[k];
+ el.addEventListener("input",()=>{R.me[k]=el.value;save();renderCheat();who()})}
+
+/* chrono */
+const TOTAL=180,C=490.1;let left=TOTAL,tick=null;
+function drawT(){$("tt").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");$("ring").setAttribute("stroke-dashoffset",(C*(1-left/TOTAL)).toFixed(1));$("ring").setAttribute("stroke",left<=30?"#d93a2b":"#ff5f2e")}
+function stop(){clearInterval(tick);tick=null;$("go").textContent=left>0&&left<TOTAL?"Reprendre":"Démarrer"}
+$("go").addEventListener("click",()=>{if(tick){stop();return}if(left===0)left=TOTAL;$("tmsg").textContent="";$("go").textContent="Pause";
+ tick=setInterval(()=>{left--;drawT();if(left===30)$("tmsg").textContent="Plus que 30 secondes : pense à conclure !";if(left<=0){stop();$("tmsg").textContent="Temps écoulé ! Passez à la note.";}},1000)});
+$("rz").addEventListener("click",()=>{stop();left=TOTAL;$("tmsg").textContent="";drawT();$("go").textContent="Démarrer"});
+
+/* grille */
+const CRIT=[["1","Il m'a dit bonjour et il a souri."],["2","Il m'a posé une question pour connaître mon besoin."],["3","Il a dit le nom et le prix de la boisson."],["3","Il a donné au moins 2 arguments."],["4","Il a répondu à mon objection calmement (« Je comprends… »)."],["5","Il m'a proposé quelque chose (goûter, acheter, revenir)."],["5","Il m'a remercié et il a dit au revoir."],["–","Il m'a vouvoyé et il a bien parlé (pas de « ouais »)."]];
+$("grid").innerHTML=CRIT.map(([s,t],i)=>`<li><label><input type="checkbox" data-g="${i}"><span class="st">Étape ${s}</span><span>${esc(t)}</span></label></li>`).join("");
+const gScore=()=>CRIT.filter((c,i)=>R.g[i]).length;
+function upScore(){const n=gScore();$("sc").textContent=n+" / 8";$("scm").textContent=n>=7?"Excellent vendeur ! Le client repart avec la boisson.":n>=5?"Bonne vente. Encore un petit effort sur les cases vides.":n>=3?"C'est un début. Relis la méthode avant le prochain passage.":"Coche les cases… puis on recommence !"}
+document.querySelectorAll("[data-g]").forEach(c=>{c.checked=!!R.g[c.dataset.g];c.addEventListener("change",()=>{R.g[c.dataset.g]=c.checked;save();upScore()})});
+$("nV").value=R.nV||"";$("nC").value=R.nC||"";$("conseil").value=R.conseil||"";
+["nV","nC","conseil"].forEach(id=>$(id).addEventListener("input",()=>{R[id]=$(id).value;save()}));
+$("saveP").addEventListener("click",()=>{const c=CARDS[R.card];
+ R.hist.unshift({v:($("nV").value||"").trim()||"Vendeur",cl:($("nC").value||"").trim(),carte:c?c.n:"(sans carte)",lvl:c?c.lvl:0,s:gScore(),k:($("conseil").value||"").trim(),d:new Date().toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});
+ const v=$("nV").value;R.nV=$("nC").value;R.nC=v;R.g={};R.conseil="";R.card=null;R.shown=false;save();
+ $("nV").value=R.nV;$("nC").value=R.nC;$("conseil").value="";document.querySelectorAll("[data-g]").forEach(c=>c.checked=false);upScore();renderHist();showCard();
+ $("savedMsg").textContent="Passage enregistré ! Les rôles sont échangés : le nouveau client tire une carte.";stop();left=TOTAL;drawT();
+ setTimeout(()=>{location.hash="#carte";$("savedMsg").textContent=""},1600)});
+
+/* bilan */
+function renderHist(){$("histZone").innerHTML=R.hist.length?`<table class="hist"><thead><tr><th>Vendeur</th><th>Client</th><th>Note</th><th>Conseil</th></tr></thead><tbody>${R.hist.map(h=>`<tr><td><b>${esc(h.v)}</b><br><small>${esc(h.d)}</small></td><td>${esc(h.carte)}${h.lvl?" · "+STARS[h.lvl]:""}${h.cl?"<br><small>noté par "+esc(h.cl)+"</small>":""}</td><td class="n">${h.s} / 8</td><td>${esc(h.k)||"—"}</td></tr>`).join("")}</tbody></table>`:`<div class="hidden-card"><p><b>Aucun passage pour l'instant.</b><br>Jouez, notez, puis appuyez sur « Enregistrer ».</p></div>`}
+$("copy").addEventListener("click",async()=>{const t="Jeu de rôles – "+(me().nom||"ma boisson")+"\n"+R.hist.map(h=>`${h.d} · ${h.v} · client : ${h.carte} · ${h.s}/8${h.k?" · conseil : "+h.k:""}`).join("\n");
+ try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="Bilan copié ! Colle-le dans ton dossier ou un message au professeur."}catch(e){$("copyMsg").textContent="La copie n'a pas marché : fais une capture d'écran du tableau."}});
+let clr=false;$("clear").addEventListener("click",()=>{if(!clr){clr=true;$("clear").textContent="Sûr ? Appuie encore";setTimeout(()=>{clr=false;$("clear").textContent="Tout effacer"},3000);return}
+ R.hist=[];save();renderHist();clr=false;$("clear").textContent="Tout effacer"});
+
+/* navigation */
+function who(){const n=me().nom;$("who").textContent=n?"Ma boisson : "+n:""}
+const ids=["accueil","methode","echauffement","carte","jeu","grille","bilan"];
+function show(){const h=location.hash.slice(1),id=ids.includes(h)?h:"accueil";
+ document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!==id);
+ document.querySelectorAll(".chips a").forEach(a=>a.classList.toggle("on",a.dataset.v===id));
+ const on=document.querySelector(".chips a.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});window.scrollTo(0,0)}
+addEventListener("hashchange",show);
+showCard();renderCheat();upScore();renderHist();drawT();who();show();
+}</script>
+</body></html>
